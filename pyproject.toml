@@ -17,9 +17,16 @@ dependencies = [
 # Extra dependencies used only by the scripts in examples/ (not by the server).
 # Install with:  uv sync --group examples
 [dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
 examples = [
     "agentduet>=1.0.0b10",  # pre-release; the specifier enables pre-releases
     "google-genai>=1.57.0",
     "python-dotenv",
 ]
 
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
