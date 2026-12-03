@@ -4,11 +4,12 @@ name: AgentDuet policy
 
 on:
   pull_request:
+  merge_group:  # the merge queue's test commits
 
 permissions: {}
 
 concurrency:
-  group: agentduet-policy-${{ github.event.pull_request.number }}
+  group: agentduet-policy-${{ github.event.pull_request.number || github.event.merge_group.head_ref }}
   cancel-in-progress: true
 
 jobs:
