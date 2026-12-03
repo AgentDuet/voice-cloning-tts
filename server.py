@@ -171,15 +171,21 @@ class OpLog:
 # Small shared helpers
 # ==================================================
 def is_valid_voice_id(voice_id: str) -> bool:
-    return bool(Config.VOICE_ID_PATTERN.match(voice_id))
+    # fullmatch, not match: "$" also matches before a trailing newline.
+    return bool(Config.VOICE_ID_PATTERN.fullmatch(voice_id))
 
 
 def safe_voice_folder(voice_id: str) -> str:
-    """Resolve the on-disk folder for a voice_id, refusing anything that
-    would escape VOICE_DIR. Defense in depth on top of is_valid_voice_id."""
+    """Resolve the on-disk folder for a voice_id: a direct child of VOICE_DIR.
+
+    Validates the id itself, then refuses any resolved path that is not inside
+    VOICE_DIR (VOICE_DIR itself included), so callers cannot reach other files
+    even if validation is skipped or changed."""
+    if not is_valid_voice_id(voice_id):
+        raise ValueError("invalid voice_id")
     base = os.path.realpath(Config.VOICE_DIR)
     folder = os.path.realpath(os.path.join(base, voice_id))
-    if not (folder == base or folder.startswith(base + os.sep)):
+    if not folder.startswith(base + os.sep):
         raise ValueError("invalid voice_id")
     return folder
 
