@@ -1,0 +1,24 @@
+# Managed by AgentDuet/.github: the policy enforcer restores this file if it changes.
+# To change what runs, edit AgentDuet/.github (enforcer/config.json for per-repository settings).
+name: AgentDuet PR gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+
+permissions: {}
+
+concurrency:
+  group: agentduet-pr-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    uses: AgentDuet/.github/.github/workflows/pr-gate.yml@v1
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      policy_ref: v1
+      require_tests: false
+      max_changed_lines: 1000
