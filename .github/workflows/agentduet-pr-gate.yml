@@ -9,9 +9,9 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: agentduet-pr-gate-${{ github.event.pull_request.number || github.event.merge_group.head_ref }}
-  cancel-in-progress: true
+# No concurrency group: a cancelled run can end up as the one GitHub counts for the required
+# check (Dependabot opens a pull request and labels it in the same second), blocking the merge
+# with every check green. The job takes seconds, so every run is left to finish.
 
 jobs:
   gate:
