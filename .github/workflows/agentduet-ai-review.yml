@@ -1,0 +1,30 @@
+# Managed by AgentDuet/.github: the policy enforcer restores this file if it changes.
+# To change what runs, edit AgentDuet/.github (enforcer/config.json for per-repository settings).
+name: AgentDuet AI review
+
+on:
+  # Runs after the PR gate finishes, with this repository's default-branch workflow and the
+  # Gemini key, also for pull requests from forks. Safe because the called job never checks out
+  # or runs the pull request's code: it reads the diff through the GitHub API.
+  workflow_run:  # zizmor: ignore[dangerous-triggers]
+    workflows: ["AgentDuet PR gate"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: agentduet-ai-review-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    uses: AgentDuet/.github/.github/workflows/ai-review.yml@v1
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+    with:
+      policy_ref: v1
+      fail_on: medium
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PUBLIC }}
