@@ -1,0 +1,20 @@
+# Managed by AgentDuet/.github: the policy enforcer restores this file if it changes.
+# To change what runs, edit AgentDuet/.github (enforcer/config.json for per-repository settings).
+name: AgentDuet policy
+
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: agentduet-policy-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    uses: AgentDuet/.github/.github/workflows/policy.yml@v1
+    permissions:
+      contents: read
+    with:
+      policy_ref: v1
