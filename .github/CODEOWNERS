@@ -1,0 +1,6 @@
+# Managed by AgentDuet/.github (created if missing; edit freely afterwards).
+# Pull requests merge without a human approval once every check and the AI review pass, except
+# changes to CI and policy files: they need the principal team (org leads), so an AI agent or
+# contributor cannot switch off the checks that guard its own pull request.
+/.github/            @AgentDuet/principal
+/CODEOWNERS          @AgentDuet/principal
