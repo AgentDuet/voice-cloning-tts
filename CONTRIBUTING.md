@@ -2,13 +2,18 @@
 
 Thank you for helping. Changes come in as pull requests against `main`.
 
+New here? Read the five-minute
+[contributor guide](https://github.com/AgentDuet/.github/blob/main/CONTRIBUTOR_GUIDE.md) first:
+it explains the checks, the AI review and how pull requests get merged.
+
 ## Making a change
 
 1. Fork the repository and create a branch for your change.
 2. Keep one change per pull request, and say in the description what it fixes and how you tested it.
 3. Run the repository's tests before you push, as its README describes.
 
-4. Open a pull request. A maintainer reviews it, and the checks must pass before it is merged.
+4. Open a pull request. The checks and an AI review run on it; answer every review comment, by
+   fixing it or replying with why it doesn't apply. It can be merged once everything passes.
 
 ## Sign off every commit
 
